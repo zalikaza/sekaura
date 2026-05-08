@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Referensi Desain Kalender Absensi</title>
+    <style>
+        /* Gaya Dasar Kalender */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+        .date-box {
+            min-height: 120px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .date-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        /* Tanda hari ini: angka tanggal menjadi bulat hijau */
+        .date-box.today .date-number{
+            display: inline-grid;
+            place-items: center;
+            width: 28px; height: 28px;
+            border-radius: 999px;
+            background: #22c55e; /* primary */
+            color:#fff;
+            box-shadow: 0 0 0 2px #fff, inset 0 0 0 1px #16a34a; /* ring + border */
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        /* Gaya Status Absensi */
+        .attendance-info {
+            background-color: #e6ffe6; /* Light Green */
+            border-radius: 4px;
+            padding: 5px;
+            margin-top: 5px;
+            font-size: 0.8em;
+        }
+        /* Lebar sama & center untuk event tag dan kartu hadir */
+        .attendance-info,
+        .event-tag{
+            display:block;
+            width: calc(100% - 20px); /* seragam kiri-kanan mengikuti padding parent (10px) */
+            margin: 6px auto 0; /* center horizontal */
+            text-align:center;
+            border-radius: 10px;
+        }
+        .attendance-info strong {
+            color: #008000; /* Dark Green */
+        }
+
+        .absent-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3px;
+            color: #666;
+        }
+
+        /* --- 1. Belum Diisi / Kosong --- */
+        .status-empty {
+            border: 2px dashed #ccc;
+            background-color: #f9f9f9;
+            justify-content: center;
+            align-items: center;
+            color: #aaa;
+        }
+
+        /* --- 2. Absen Saja --- */
+        /* Menggunakan gaya default .attendance-info */
+
+
+        /* --- 3. Acara Saja --- */
+        .status-event {
+            background-color: #fffacd; /* Lemon Chiffon (Soft Yellow) */
+            border-left: 5px solid #ffcc00; /* Gold/Amber Bar */
+        }
+        .event-tag {
+            background-color: #ffcc00;
+            color: #333;
+            padding: 6px 10px;
+            font-size: 0.8em;
+            font-weight: 700;
+        }
+
+        /* --- 4. Absen & Acara --- */
+        .status-attendance-event {
+            border: 2px solid #9932cc; /* Dark Orchid (Ungu) Border */
+            background-color: #f0e6ff; /* Lavender Blush */
+        }
+        .status-attendance-event .attendance-info {
+             background-color: #d1b8ff; /* Lighter Purple */
+        }
+
+        /* --- 5. Libur --- */
+        .status-holiday {
+            background-color: #ffe0e0; /* Very Light Red/Pink */
+            border: 2px solid #ff9aa0; /* softer border */
+            color: #a00000; /* Dark Red Text */
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+        }
+        .status-holiday .date-number{ color:#a00000; }
+        .holiday-tag {
+            font-weight: bold;
+            margin-top: 0;
+            padding: 6px 10px;
+            background-color: #ff4d4d;
+            color: white;
+            border-radius: 8px;
+        }
+
+        /* --- 6. Hari Ini (container opsional, dipertahankan tanpa efek border global) --- */
+        .today { /* no border to keep clean; visual handled on .date-number */ }
+    </style>
+</head>
+<body>
+
+    <div class="calendar-grid">
+        <div class="date-box status-empty">
+            <div class="date-number">1</div>
+            <span style="font-size: 2em;">+</span>
+        </div>
+
+        <div class="date-box status-attendance"> <div class="date-number">2</div>
+            <div class="attendance-info">
+                <strong>Hadir: 31</strong>
+                <div class="absent-details">
+                    <span>Sakit: 1</span>
+                    <span>Izin: 0</span>
+                    <span>Alfa: 0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-box status-event today">
+            <div class="date-number">3</div>
+            <div class="event-tag">🔔 Acara: Hari Guru</div>
+        </div>
+
+        <div class="date-box status-attendance-event">
+            <div class="date-number">4</div>
+            <div class="event-tag" style="background-color: #8a2be2; color: white;">🔔 Acara: Studi Kampus</div>
+            <div class="attendance-info">
+                <strong>Hadir: 35</strong>
+                <div class="absent-details">
+                    <span>Sakit: 8</span>
+                    <span>Izin: 3</span>
+                    <span>Alfa: 10</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="date-box status-holiday">
+            <div class="date-number">5</div>
+            <div style="font-size: 2em;">⛔</div>
+            <div class="holiday-tag">Libur: Idul Fitri</div>
+        </div>
+    </div>
+
+</body>
+</html>
